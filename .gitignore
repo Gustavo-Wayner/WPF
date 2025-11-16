@@ -1,0 +1,33 @@
+# Visual Studio
+.vs/
+
+# User-specific files
+*.suo
+*.user
+*.userosscache
+
+# Build output
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio generated DBs
+*.VC.db
+*.VC.VC.opendb
+
+# NuGet
+*.nupkg
+packages/
+
+# Project/lock files (generated)
+project.lock.json
+project.assets.json
+
+# Logs
+*.log
+
+# Optional: ignore VS Code workspace settings if you don't want them in git
+# Uncomment to ignore user-local VS Code settings
+# .vscode/
+
+# End of .gitignore
+
