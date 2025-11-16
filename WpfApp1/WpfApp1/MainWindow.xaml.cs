@@ -26,11 +26,27 @@ namespace WpfApp1
 
         private void OnSend(object sender, RoutedEventArgs e)
         {
+            Update();
+        }
+
+        private void KeyPress(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter)
+            {
+                Update();
+                e.Handled = true;
+            }
+
+        }
+        private void Update()
+        {
             if (string.IsNullOrEmpty(Input.Text)) Error.Text = "Empty";
             else if (!double.TryParse(Input.Text, out double num)) Error.Text = "Not a number";
             else
             {
                 Error.Text = "";
+                Input.Text = Input.Text.Replace(',', '.');
+
                 if (!xAssigned)
                 {
                     Prompt.Text = "Type in another one";
@@ -44,8 +60,9 @@ namespace WpfApp1
                     y = double.Parse(Input.Text);
                     xAssigned = false;
 
-                    Result.Text = $"{x} x {y} = {x*y}";
+                    Result.Text = $"{x} x {y} = {x * y}";
                 }
+                Input.Text = string.Empty;
             }
         }
     }
